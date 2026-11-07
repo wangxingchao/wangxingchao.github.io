@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>Wang Xingchao — Linux Kernel & Embedded Systems Engineer</title>
+  <meta name="description" content="Portfolio of Wang Xingchao, a Linux kernel, embedded systems, audio, and applied AI engineer based in Calgary, Canada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f3ee;
+      --surface: #ffffff;
+      --surface-2: #e8e9e3;
+      --ink: #151713;
+      --muted: #555b51;
+      --line: #c9cbc3;
+      --strong-line: #9b9f94;
+      --accent: #d84a2f;
+      --accent-ink: #ffffff;
+      --accent-soft: #f3d7d0;
+      --code: #22261f;
+      --code-ink: #e8f0df;
+      --shadow: 0 18px 50px rgba(29, 34, 25, .09);
+      --max: 1180px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121411;
+        --surface: #1a1d18;
+        --surface-2: #232720;
+        --ink: #eef0e9;
+        --muted: #aeb5a7;
+        --line: #363c32;
+        --strong-line: #596353;
+        --accent: #f06a4c;
+        --accent-ink: #151713;
+        --accent-soft: #4b2720;
+        --code: #0d0f0c;
+        --code-ink: #dbe7d2;
+        --shadow: 0 22px 60px rgba(0, 0, 0, .24);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+
+    .page {
+      width: min(100%, var(--max));
+      margin-inline: auto;
+      padding-inline: clamp(20px, 4.5vw, 56px);
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 13px;
+    }
+    .nav a { text-decoration: none; color: var(--muted); }
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+
+    .hero {
+      min-height: min(760px, calc(100svh - 72px));
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(280px, .62fr);
+      gap: clamp(40px, 7vw, 96px);
+      align-items: center;
+      padding-block: clamp(64px, 11vw, 130px);
+    }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: .02em;
+    }
+    .availability::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 30px;
+      font-size: clamp(48px, 8vw, 98px);
+      line-height: .94;
+      letter-spacing: -.065em;
+      font-weight: 700;
+      max-width: 900px;
+    }
+    .hero-role {
+      display: block;
+      margin-top: 18px;
+      color: var(--accent);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(15px, 2vw, 22px);
+      line-height: 1.35;
+      letter-spacing: -.02em;
+      font-weight: 500;
+    }
+    .lede {
+      max-width: 760px;
+      margin-bottom: 36px;
+      font-size: clamp(18px, 2.2vw, 25px);
+      line-height: 1.48;
+      color: var(--muted);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .button.primary { background: var(--ink); color: var(--bg); }
+    .button:hover, .button:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .button.primary:hover, .button.primary:focus-visible { background: var(--accent); color: var(--accent-ink); }
+    .button svg { width: 16px; height: 16px; }
+
+    .stack-card {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 20px;
+    }
+    .stack-label {
+      margin-bottom: 22px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .stack {
+      border: 1px solid var(--strong-line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .stack-row {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--line);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+    }
+    .stack-row:last-child { border-bottom: 0; }
+    .stack-row span:last-child { color: var(--muted); text-align: right; }
+    .stack-row:nth-child(4) { background: var(--accent); color: var(--accent-ink); }
+    .stack-row:nth-child(4) span:last-child { color: inherit; }
+    .stack-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .proof {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--strong-line);
+      border-bottom: 1px solid var(--strong-line);
+    }
+    .proof-item {
+      min-height: 172px;
+      padding: 28px 24px 24px 0;
+      border-right: 1px solid var(--line);
+    }
+    .proof-item:not(:first-child) { padding-left: 24px; }
+    .proof-item:last-child { border-right: 0; }
+    .proof-number {
+      display: block;
+      margin-bottom: 12px;
+      font-size: clamp(32px, 4vw, 50px);
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -.05em;
+    }
+    .proof-copy { color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    section { padding-block: clamp(80px, 11vw, 140px); }
+    .section-head {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 30px;
+      margin-bottom: clamp(44px, 7vw, 84px);
+    }
+    .section-index {
+      padding-top: 8px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(36px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      max-width: 850px;
+    }
+    .section-intro {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 1.7vw, 21px);
+    }
+
+    .case-list { border-top: 1px solid var(--strong-line); }
+    .case {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) minmax(220px, .56fr);
+      gap: clamp(22px, 4vw, 54px);
+      padding-block: clamp(36px, 5vw, 58px);
+      border-bottom: 1px solid var(--line);
+    }
+    .case-kicker {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .case h3 {
+      margin-bottom: 14px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -.035em;
+    }
+    .case p { margin-bottom: 0; color: var(--muted); }
+    .case-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding-top: 4px;
+    }
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--line);
+      padding: 5px 8px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .expertise {
+      min-height: 300px;
+      padding: clamp(26px, 4vw, 44px);
+      background: var(--surface);
+    }
+    .expertise-num {
+      display: block;
+      margin-bottom: 42px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .expertise h3 { margin-bottom: 20px; font-size: 24px; letter-spacing: -.025em; }
+    .expertise p { margin-bottom: 0; color: var(--muted); }
+
+    .career {
+      display: grid;
+      grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr);
+      gap: clamp(52px, 9vw, 110px);
+      align-items: start;
+    }
+    .career-sticky { position: sticky; top: 32px; }
+    .career-sticky h2 { font-size: clamp(40px, 6vw, 68px); }
+    .career-sticky p { color: var(--muted); max-width: 390px; }
+    .timeline { border-top: 1px solid var(--strong-line); }
+    .role {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 24px;
+      padding-block: 34px;
+      border-bottom: 1px solid var(--line);
+    }
+    .role-time {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .role h3 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.02em; }
+    .role-company { margin-bottom: 12px; color: var(--accent); font-weight: 600; }
+    .role p:last-child { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .ai-band {
+      background: var(--code);
+      color: var(--code-ink);
+    }
+    .ai-band .section-intro { color: color-mix(in srgb, var(--code-ink) 72%, transparent); }
+    .ai-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+      gap: clamp(50px, 9vw, 110px);
+      align-items: end;
+    }
+    .ai-points { border-top: 1px solid var(--strong-line); }
+    .ai-point {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 18px;
+      padding-block: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ai-point span { color: var(--accent); font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .ai-point p { margin: 0; color: var(--muted); }
+    .ai-point p strong { color: var(--ink); font-weight: 600; }
+
+    .video-role {
+      margin-bottom: 0;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .video-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+      gap: clamp(50px, 9vw, 110px);
+    }
+    .about-copy p { font-size: clamp(19px, 2vw, 24px); color: var(--muted); }
+    .about-copy p strong { color: var(--ink); font-weight: 600; }
+    .info-list { border-top: 1px solid var(--strong-line); }
+    .info-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 20px;
+      padding-block: 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .info-row dt { color: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .info-row dd { margin: 0; }
+
+    .contact {
+      padding-block: clamp(80px, 12vw, 150px);
+      border-top: 1px solid var(--strong-line);
+    }
+    .contact h2 { max-width: 900px; }
+    .contact p { max-width: 670px; color: var(--muted); font-size: 19px; }
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .email {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(16px, 2vw, 20px);
+    }
+    .copy-status {
+      min-height: 20px;
+      margin-top: 14px;
+      color: var(--accent);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-block: 24px 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+    }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .stack-card { max-width: 520px; }
+      .proof { grid-template-columns: 1fr 1fr; }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .proof-item:nth-child(3) { padding-left: 0; }
+      .section-head { grid-template-columns: 1fr; gap: 18px; }
+      .case { grid-template-columns: 80px minmax(0, 1fr); }
+      .case-meta { grid-column: 2; flex-direction: row; flex-wrap: wrap; }
+      .career { grid-template-columns: 1fr; }
+      .career-sticky { position: static; }
+      .ai-layout, .about-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 590px) {
+      .page { padding-inline: 18px; }
+      .nav { justify-content: flex-start; padding-block: 15px; }
+      .nav-links { gap: 8px 18px; }
+      .hero { padding-block: 58px 76px; gap: 46px; }
+      h1 { font-size: clamp(46px, 16vw, 68px); }
+      .hero-role { max-width: 340px; }
+      .hero-actions { align-items: stretch; }
+      .button { width: 100%; }
+      .proof { grid-template-columns: 1fr; }
+      .proof-item,
+      .proof-item:not(:first-child),
+      .proof-item:nth-child(3) {
+        min-height: auto;
+        padding: 24px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .proof-item:last-child { border-bottom: 0; }
+      .proof-number { font-size: 38px; }
+      .case { grid-template-columns: 1fr; gap: 12px; }
+      .case-meta { grid-column: 1; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .expertise { min-height: 0; }
+      .expertise-num { margin-bottom: 26px; }
+      .role { grid-template-columns: 1fr; gap: 8px; }
+      .info-row { grid-template-columns: 1fr; gap: 4px; }
+      .contact-line { align-items: stretch; }
+      .email { width: 100%; overflow-wrap: anywhere; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav" aria-label="Portfolio sections">
+      <div class="nav-links">
+        <a href="#work">Selected work</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#video">AI video</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <div>
+          <div class="availability">Calgary, AB · open to senior IC &amp; tech-lead roles</div>
+          <h1>
+            Wang<br />Xingchao
+            <span class="hero-role">Linux Kernel · Device Drivers · BSP &amp; Embedded Systems</span>
+          </h1>
+          <p class="lede">16+ years building where software meets hardware — Linux kernel drivers, BSP and board bring-up across ARM and x86, production firmware, and applied AI media systems.</p>
+          <div class="hero-actions">
+            <a class="button primary" id="downloadEmbeddedResume" href="#" download="Wang_Xingchao_Resume_Embedded.pdf">
+              Download embedded résumé
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            </a>
+            <a class="button" href="https://wa.me/18252888513?text=Hi%20Xingchao%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener noreferrer">Start a conversation</a>
+          </div>
+        </div>
+
+        <aside class="stack-card" aria-label="Systems engineering stack">
+          <div class="stack-label">A career across the full stack</div>
+          <div class="stack">
+            <div class="stack-row"><span>Products</span><span>TV · speakers · AI media</span></div>
+            <div class="stack-row"><span>Applications</span><span>Android · LLM · TTS</span></div>
+            <div class="stack-row"><span>Drivers &amp; BSP</span><span>bus drivers · Android HAL · Yocto · bare-metal bring-up</span></div>
+            <div class="stack-row"><span>Kernel</span><span>ALSA · HDA · DRM/i915</span></div>
+            <div class="stack-row"><span>Firmware</span><span>DSP · OTA · bare metal</span></div>
+            <div class="stack-row"><span>Hardware</span><span>ARM · x86 · custom SoC</span></div>
+          </div>
+          <p class="stack-note">The kernel layer is the through-line: understand the system, isolate the constraint, ship the fix.</p>
+        </aside>
+      </header>
+
+      <div class="proof" aria-label="Career highlights">
+        <div class="proof-item"><span class="proof-number">16+</span><span class="proof-copy">years across Linux, embedded devices, audio, firmware, and AI systems</span></div>
+        <div class="proof-item"><span class="proof-number">20%</span><span class="proof-copy">performance improvement on key Intel audio workloads</span></div>
+        <div class="proof-item"><span class="proof-number">500K+</span><span class="proof-copy">medical and educational videos delivered by a production AI pipeline</span></div>
+        <div class="proof-item"><span class="proof-number">Upstream</span><span class="proof-copy">Linux ALSA and DRM/i915 contributions reviewed by maintainers</span></div>
+      </div>
+
+      <section id="work">
+        <div class="section-head">
+          <div class="section-index">01 / SELECTED WORK</div>
+          <div>
+            <h2>Hard problems, shipped.</h2>
+            <p class="section-intro">A selection of work spanning upstream kernel engineering, mass-market firmware, smart audio, and AI-powered media infrastructure.</p>
+          </div>
+        </div>
+
+        <div class="case-list">
+          <article class="case">
+            <div class="case-kicker">Intel · 2012</div>
+            <div>
+              <h3>High Bit Rate audio on Intel HDMI</h3>
+              <p>Enabled HBR audio on Intel HDMI hardware, handling straight-through channel mapping for compressed non-PCM and standard mapping for uncompressed multi-channel PCM. The work landed upstream and unlocked HD audio support for Linux media systems.</p>
+            </div>
+            <div class="case-meta">
+              <span class="tag">Linux kernel</span><span class="tag">ALSA</span><span class="tag">HDMI</span><span class="tag">C</span>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-kicker">Intel · 2013</div>
+            <div>
+              <h3>Haswell audio enablement &amp; hot-plug reliability</h3>
+              <p>Added Haswell HDMI PCI and codec IDs, improved ELD refresh behavior across HDMI/DisplayPort events, and fixed stale audio state after hot-unplug. Selected commits were adopted into Ubuntu by Canonical’s kernel team.</p>
+            </div>
+            <div class="case-meta">
+              <span class="tag">DRM/i915</span><span class="tag">HDA</span><span class="tag">ELD</span><span class="tag">Ubuntu</span>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-kicker">Xiaomi · 2013–15</div>
+            <div>
+              <h3>Firmware delivery across Xiaomi’s first smart-home generation</h3>
+              <p>Led embedded Linux and Android system delivery for Xiaomi TV, Mi Box, and Mi Speaker. Coordinated kernel, HAL, audio driver, and OTA work while personally resolving cross-stack defects that affected field stability.</p>
+            </div>
+            <div class="case-meta">
+              <span class="tag">Embedded Linux</span><span class="tag">Android HAL</span><span class="tag">OTA</span>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-kicker">BlackWhale · 2017–24</div>
+            <div>
+              <h3>Generative media infrastructure at production scale</h3>
+              <p>Architected a Linux/GPU pipeline for TTS, lip-sync, and automated editing. The system produced more than 500,000 medical and educational videos for major Chinese digital-health platforms.</p>
+            </div>
+            <div class="case-meta">
+              <span class="tag">Linux / GPU</span><span class="tag">TTS</span><span class="tag">FFmpeg</span><span class="tag">GenAI</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="expertise">
+        <div class="section-head">
+          <div class="section-index">02 / EXPERTISE</div>
+          <div>
+            <h2>Depth at the boundary.</h2>
+            <p class="section-intro">Most valuable when the issue crosses layers: driver to HAL, firmware to hardware, signal path to user experience.</p>
+          </div>
+        </div>
+
+        <div class="expertise-grid">
+          <article class="expertise">
+            <span class="expertise-num">01</span>
+            <h3>Kernel &amp; device drivers</h3>
+            <p>Linux internals, C, ALSA, HD Audio, interrupts, DMA buffers, driver models, kernel tracing, and upstream collaboration.</p>
+          </article>
+          <article class="expertise">
+            <span class="expertise-num">02</span>
+            <h3>Embedded platforms</h3>
+            <p>ARM and x86 systems, bare-metal bring-up, Yocto, cross-compilation, DSP firmware, OTA architecture, Android HAL and framework integration.</p>
+          </article>
+          <article class="expertise">
+            <span class="expertise-num">03</span>
+            <h3>Audio &amp; video systems</h3>
+            <p>HDA signal paths, HDMI audio, acoustic tuning, DIRAC certification, TTS pipelines, FFmpeg processing, and on-device inference.</p>
+          </article>
+          <article class="expertise">
+            <span class="expertise-num">04</span>
+            <h3>Systems debugging</h3>
+            <p>Cross-layer diagnosis with GDB, perf, ftrace, Git, and structured failure analysis—from timing and memory to integration and release quality.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="video" aria-labelledby="video-title">
+        <div class="ai-layout">
+          <div>
+            <div class="section-index">03 / AI VIDEO &amp; MEDIA</div>
+            <h2 id="video-title">AI Video &amp; Media Production</h2>
+            <p class="section-intro">Generative video run as production infrastructure, not a demo. I founded the engineering team behind an AI video platform that turned written scripts into finished, publish-ready video for major digital-health publishers—and set the standards its output was judged by.</p>
+            <p class="video-role" style="margin-top: 30px">Founder &amp; Head of Engineering<br />BlackWhale Technologies / SpeakX · 2017—2024</p>
+            <div class="video-tags">
+              <span class="tag">TTS</span><span class="tag">Lip-sync</span><span class="tag">Auto-editing</span><span class="tag">Linux / GPU</span><span class="tag">FFmpeg</span><span class="tag">Video QC</span>
+            </div>
+          </div>
+          <div class="ai-points">
+            <div class="ai-point"><span>01</span><p><strong>Pipeline architecture.</strong> Architected a Linux/GPU generative-video pipeline covering text-to-speech, lip-sync, and automated editing—script in, finished video out, with no manual post-production.</p></div>
+            <div class="ai-point"><span>02</span><p><strong>Production at scale.</strong> The pipeline delivered 500,000+ medical and educational videos for Baidu Health, Tencent Medical Encyclopedia, and JD Health.</p></div>
+            <div class="ai-point"><span>03</span><p><strong>Quality evaluation.</strong> Defined the practical criteria every video was judged against—speech intelligibility, timing, lip-sync accuracy, audio fidelity, and content usability—and applied them across large-volume production.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section id="experience" class="ai-band">
+    <div class="page career">
+      <div class="career-sticky">
+        <div class="section-index">04 / EXPERIENCE</div>
+        <h2>Built from the metal up.</h2>
+        <p>Engineering, product, and technical leadership across startup and global product environments.</p>
+      </div>
+      <div class="timeline">
+        <article class="role">
+          <div class="role-time">2017—2024</div>
+          <div><h3>Senior Embedded Engineer / Founder</h3><div class="role-company">BlackWhale Technologies · Zhuhai / Calgary</div><p>Embedded Linux bring-up, DSP firmware, audio hardware, on-device AI, and generative media infrastructure.</p></div>
+        </article>
+        <article class="role">
+          <div class="role-time">2015—2017</div>
+          <div><h3>Product Director, Smart Audio Engineering</h3><div class="role-company">Meizu Technology · Zhuhai</div><p>End-to-end delivery of the Meizu Gravity Speaker, including DSP, acoustic tuning, system integration, and DIRAC certification.</p></div>
+        </article>
+        <article class="role">
+          <div class="role-time">2013—2015</div>
+          <div><h3>Software Manager, Embedded Linux &amp; Firmware</h3><div class="role-company">Xiaomi · Beijing</div><p>Firmware and system delivery for TV, set-top box, and smart-speaker product lines.</p></div>
+        </article>
+        <article class="role">
+          <div class="role-time">2011—2013</div>
+          <div><h3>Senior Software Engineer, Linux Audio &amp; Multimedia</h3><div class="role-company">Intel · Shanghai</div><p>Linux HD Audio driver engineering, x86 mobile platform integration, upstream ALSA and DRM/i915 contributions.</p></div>
+        </article>
+        <article class="role">
+          <div class="role-time">2008—2010</div>
+          <div><h3>Android Software Engineer, Kernel &amp; Driver Stack</h3><div class="role-company">Borqs Technologies · Beijing</div><p>Bus and audio drivers for first-generation Android devices, working across kernel and HAL boundaries.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="page">
+    <section aria-labelledby="ai-title">
+      <div class="ai-layout">
+        <div>
+          <div class="section-index">05 / APPLIED AI</div>
+          <h2 id="ai-title">Systems judgment for AI quality.</h2>
+          <p class="section-intro">The same discipline used to debug kernels now supports rigorous evaluation of model outputs, multimodal pipelines, and technical data.</p>
+          <div class="hero-actions" style="margin-top: 30px">
+            <a class="button" id="downloadAIResume" href="#" download="Wang_Xingchao_AI_Training_Data_Quality_Resume.pdf">Download AI / data-quality résumé</a>
+          </div>
+        </div>
+        <div class="ai-points">
+          <div class="ai-point"><span>01</span><p>LLM response ranking, rubric design, factuality checks, and precise technical feedback.</p></div>
+          <div class="ai-point"><span>02</span><p>Speech, audio, video, lip-sync, and multimodal quality evaluation grounded in production experience.</p></div>
+          <div class="ai-point"><span>03</span><p>Technical-domain review across Linux, Android, embedded systems, C, Python, and Shell.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <div class="section-head">
+        <div class="section-index">06 / ABOUT</div>
+        <div><h2 id="about-title">Engineering without the hand-offs.</h2></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I’m a systems engineer who can move from a trace to a product decision without losing the technical thread.</p>
+          <p><strong>My best work happens in ambiguous, cross-layer problems</strong>—where a reliable answer needs both kernel depth and a clear view of the product around it.</p>
+        </div>
+        <dl class="info-list">
+          <div class="info-row"><dt>Based</dt><dd>Calgary, Alberta, Canada</dd></div>
+          <div class="info-row"><dt>Education</dt><dd>B.Sc., Computer Science and Technology<br />Weifang University</dd></div>
+          <div class="info-row"><dt>Languages</dt><dd>Mandarin · native<br />English · professional working</dd></div>
+          <div class="info-row"><dt>Focus</dt><dd>Senior IC · systems architecture · tech lead</dd></div>
+          <div class="info-row"><dt>Profile</dt><dd><a href="https://linkedin.com/in/xingchaowang" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="section-index">07 / CONTACT</div>
+      <h2>Have a hard systems problem?</h2>
+      <p>I’m interested in senior Linux kernel, embedded systems, device-driver, and technical-lead opportunities—plus selective AI systems and evaluation work.</p>
+      <div class="contact-line">
+        <a class="email" href="mailto:wxc200@gmail.com">wxc200@gmail.com</a>
+        <button class="button" id="copyEmail" type="button">Copy email</button>
+      </div>
+      <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      <span>Wang Xingchao · Calgary, AB</span>
+      <span>Linux kernel · embedded systems · applied AI</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var embeddedResumeBase64 = 'JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSIC9GNSA2IDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1PYmxpcXVlIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjUgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db250ZW50cyAxMiAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDExIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9Db250ZW50cyAxMyAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDExIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTEgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoxMCAwIG9iago8PAovQXV0aG9yIChcKGFub255bW91c1wpKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYwNzIyMDQwOTE5KzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYwNzIyMDQwOTE5KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChcKGFub255bW91c1wpKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgNyAwIFIgOCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDMyMjAKPj4Kc3RyZWFtCkdiISNdZ04pJS4mcS8pLW9aTGozPyY5Mm5IaCtKSixmYE88Yj1IWSM7cnQibjZwX1UtLGVzRlA/aDFHWV4oI1VHN0dHLS5NNXJPU2BNK0xla1xjblNJPVZiWHIsTUNKNTZhKUw2MWBHLGY3VlRYZ2xCajdlSnRIZTJoL01cTWpba3MpKmtzPV5AR2JSRz9pSl1wNGhMTW1dYjpdSkM+UyE1VGFQMyJyREBKcUAwbjtXdStxNF5iYCQ8QzJKQE1Cc21ndEAyMiZwcFguKVFwYzpNNDMnSjdPXjRYdC5Za2YwTVxOOiVNcSRoaUEkZmhkaUpMXDlYQy87JXIlIzgtW10lTCpMZk1ZVSxEPmlxPlZbVDdXQjA8cVtjVyJwJ18tPDtIQ0RtPTRKRTpYOmQ1WmgvJWlNOUVfTS1WLV9oOz5OVD5GIiUuaWNGQEJJJmIubyN1SkVhb2B1YCQiJGUiImciWjtqV1k+clhqcUduYXVyQSpnPUdQOWBOSkxgMkUjYmZHXD9TNWhlRCYjKTJqUEknRz5bcUxYQ1s4bzplLzRcZWpoTilbbVg7WTFrazBmL0xGcUNBZk49JCZdZDFgK0NpOHIvcThDWC0iYWhibz1ZaUluUl47aU0iZTtHSXRvZ2w0JkpLWUFVJlteIUFpZls8TTphZ00iRShZOnNEUDFuYm48KFwvM2FXL01UODZaJjUnUkg0YUg1dFh0bSRkXC5WKEQ8dFExJyshUWNkPEJgW0NrSD1vST1ZRSZcbHFJV0FEJVpbcl9oYFY0TD0jQzFpSVJfcykyJTQkPUorQDxtPEw0QmhZWzkhYEk1W2FRYjgrMkJhX3EuWyNQTWlWZWRJUSoiIVgrc1ReK0cvXWJYKi9pQkVuLScuIjc4cWtNbyhDWnI+aUEkcW1bLyNQblI8KDEjPjxDIS5qWyleaiQyPF4kKG5yPkIicmhMMEk4XCQ9WCpBUz1NUEBMVT9QMUhCVjFJLiomZlIwMUQ+SFY9QD0jMU9MPEJNRWtKZlgnSj5tZVNZUlM4MFg0NktULEc6LGxnZlZmWSNZKFFzITQ8MWFFITJsRyxeMlUuZT9WW2soLD1BQ2lHTWAoa2tvMFouMEBgNzw4Ul0oXW1QKidwJHNOUGxZJWw7aW9OZjg5KUlAdVpSai5TN1dWWW1sb2UyM0FVOiMzRiYjV2E/VlUxIjYiQTt0YEFwJTk/aiRPPSQzYltlTitvN09BYU1NXTVvLmNncT1kOmRoPSI5LCF0cGMqJWBZPFdMLEFNRVZVcCx0NTlJci9DTGIkSTIiQFVDYEVQQWdEdTlgLjpDTGU3I1hGWlApN2VePCJjXnEyalxYQjosNihvbHM9WysiJjN0Q2wmU01IXUhxXjRAcT4jOElQcElyJTFXLytxRWZvXjhqdVE2QjcrOVpbcWQkWE4yXFJqMjo1UDBbc0g2J3RLKjRwbigxTj8lJVpfODI+UHRMW2NAbidbRztqY2doXF5cQ28wcSRfJDBUYWZUcl1eZGF1ZXBoaVxhJywibmU0P0VfIzdSUlIySk9DYiM1bChPWDdnW0pZQ24nRWpgVVl1IyknNmU/RjYkJUQ2IXQ5ISgoYlw1RikuViE1aCRXZ0JcX1JnWG4qKjArYHM9THBNUW1BclZgWVlrNEVKOSFtQidhYEhWYU1lISY8a0cmWS9ebmxabFliXCY8ZD9mQ1R1RUFGKEwtXkZRLGw3RCNNPE4/SyI/Y1lQRVlfT2lnMGdWTEcsOCUmUy1bUkdzN0VwMlNmaUhCdUpMTCY6V1dAa1RlXmRQJGVRXlhLblFMPD84NiUyIUNJdDMkaj8lbEVCZ2RCV1xvTUUpZiF1dVxvX202Tm4rOz9xKF5MWV1YZz4sNjUrL2VATEo/O11sa0RgY15KYSlsRmMrVERxQzwkNFVDLydmJHVoNDooNWBvMlw6ayJuXWFMISNGUDhRSSZuRiNBJyNyaW5ublwqSz8/dWFcIzVtKWY5NXQxNCxrVjFlZ0JLQlJIbyg1SkEmIThkVl5WRy1RRGRNPD1YdSsqK3JXcVtpblZZOkJIXGNkJygmX1cqNDxTaEwrPy9ZOFdrSjc1cHNbKU1BJlFbNzNjKCxgbkMtc05YbWxsUSJmckJGMiU2dE0kMnE/cG80RitkM3FOc25NVDw/YjI8UT9jNk1sZyxCVVR0MCotWWlATVVxRl0qOFBjYWRLRXFGP1ciRWdeJiMhJTtOWWMwTWpZaSwzXnRFVTZmOlI3Smw6USZII2Y+OVB1a0kwcCFqKy9vJmtXQ3NuXVc5P2MzYFZYaFQlOjtrK1BBQjxHTCNZPVkvX3QvbzArMkdwIStlJz0vb2cyX0BPXiddKzNKXWRqbmRMXiQiWkFOREdcLzw9Q0NNcy5gTlBiQ1E7Wm9KalRWOEVkRnRCP0IrIiVwJTtWcU5tWzJxbSNUNU42LksyYFRCXjJ1RGlUQCM6VmAhOlJHTDVmJGc+MT8vWVw9V1peQkE/XUdBSUBqaSxVYElCYV1xaTVeZiJvLlJsP0xXb05IaCtHN2plZHRWb0AzckNnaU4tJGFEOFhuJHRxKkQ3ZzdbYiMvS00kT0U4PTRvJkZPJFc5SW5ZciQoXXJaZ0FWdDhzUEdwNlo7NEEtQD9mP2ZdUS4pUC5pIyMqLl9GOGo1YT8kSD0tLmEob1dpUFBSOD5sRForQE1eSlx0VUE4JUQyRXRWIicobT9BRm9qOm5MW0tmc1tIU2RzVlc0TFs3TGxPZEovWDQvc01FWEBFWy1JKkRZU2BXQCRwNWIuQyVRYUVcWUZ1Yi9OTC9hJWAsTmwlXlIqU2A0VEYiLyNqJkIqXD5cJVlcUmcxOlgtamhHKDMvT2AhRihNSWQ2Ol1kT0Q7K140YWxONT0wbm4vIkh1cStfWDZUQkxDZCkyaVpiUUQ2OFlcNGg1JVhAWVYhY1xMQzo8U1BccFJqUmcvR2Q5Y3VRbFAyPnJcUWk+Xy1sTGheR1VPQUxxMkMsclBfMmskcHErR0tCNlsuJTkuLk86bVYuU2lrOjZobEoiMjpmIzVtKFJrWSlGOXF0UiNSQFdwIV50QUZiZC8vOSVzRy0vJ0ZRTz1CKFBhKFVbQUgpMSdEJj1AOSgpaEs3VXRiI0MwO1k+ZEIzVlYiZCwobE0pXFNJI206JEhAPTE1J0tIIjIucCYjNUBeVTdsU1wkLmtuMVlKNm90ajYxNl0rZkAmY2swVzdiVzpeLChkRi0nQU8nKS9UZEZBJG9LLF9AZGJxRl5kZk0mKiY9dE5BWFI5LyZpLEJvQE1FZGVrMj4uKD4oTzBMKWBhXEM9PjpUMllYSkpEPEhVUlMhOFVfcVNOWTknVkFdQF04ci9NbzlpRmMwaSZgZ3J0a09kXmVCLTYsamovPDpHVWIiTVg6LSFHX0FpJDYvQWRHaSQ+K0JtR0V1K0dZZ0U8akN0czFfb0UmTFYuUSwvKnArbGdNZ1RCI1NzRG5fWCUnI3Q8Q1pxNWclREIiTC83JmZCPUhSJjcqZm4zYVxWTC4vKWQ0PE41Vk5ORjMyQllRPFlTNVowO3E0LCx1dEo0Qj1sInJPMXEpPi1GXkw+K0wrKlJrQT0lUE9cOlVyQjgySmJuL0RxXE42ajVjJ0JELjNvIiI1KGtGM2gwJzdjSiFRMCM8W2NPVXFfU1c4TGUwLUo+YkEvT2JSOmFbNkNDSmJhZElHRGFhXWdgKkFTT21AN1xJaGpwJmUmR08vN043T0JDUlhDM19fbC5lQz9WJ24+WzAhL2NoJChGIVNGQEQkMEFsb2koa2YyNl9lbCJjIkBfITBKWldfXDsjbDRHSUxvakM/KW9pS21TKFtUR1Qhcl9nQFkuVD4pZVc4U0tQZlJhW1RVTCkoKDhZbl5eNDJxVz8tK20lPGlQKGomUF5HbCxidV8nJ1hgV1ZhMHNTU0wtbUtraE5QV1MyNC9XNTBBM2cnYCIvLjxgUGwjQytjP0teYWhGZ0coaS0qK3AoZCkhIkAsZzJuc0lnYzVAPiZYMTBjOFlzKkNlc0JeL1pZKWcvRiRAWjU+L0w6VyoocD1fKFBWWW5ISE1WVElCIVtMMz9xaWUsSicsSCIxWFEnQSVjJjlrV2Zhb2VUakBIL29qUT9FbHMyVyJBYzpoclhIYmlUXXE1M0NaVC5WJ0UrRyNAKFduUyk0SDNAPEtsQ19TcUYvPlZIRFI4KSI6YjxKZkwzWzA9UURRW20vVShQaT1OOzIhQGYjWGFDOTddRVg9PmxjRkZQQzdyUDVsMmsnc0RPOidVfj5lbmRzdHJlYW0KZW5kb2JqCjEzIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI1OTcKPj4Kc3RyZWFtCkdhdWBVPyEkJkcmcS9xRWU1TDs8JyptOmZTcDpacm1VOmksNFg8X2lmdSZfV2JIVjdVRV9BO0lvQldrMmZvRDddNkQjOEZqSCdtQC9rYFtSRFZcMlFFOk1uVGs5J3BmP2JrPmIlbTFwTCZVOnVhJWkzYzlcTidELmlmdT1zSVYvZE5obzJkTidaVzssbFx1LGpDcW4tQyNvXWtJNkErLCsoOStRJjJURUFfWyJEX3FZUiM2XWYsU2AhO2NydC40aENrNksnLzpLTWsjTXVBMUVxMVVsXl4kTG9HdTI1VFdrNkIiW21LUE8mI0kjUzE/aTQkLXFeWTdJWDhXYjdVRzw7ZycvLDNePkk6TTxHSjwsQlBEWGJcMCc1L1Z0NyYvQCItTmxBYyw+JW02ZU0obEdYKT5iams0TkRxJG1uXG9MMWIuVW5QSGokSC9gRSN0bVpuJSYkW0E+LWRmYVgvPCpSKls+XTpJP1VmNihMOz5xUlg+PV06RWhKblhLO09UbUI9UmxsU1UnT0IhSzkuXkRlVmBsM2lba2RzOmRoaT4hR3QxbkFebEgxZSs8SWMyTUA1VjtAMDwuQyF0UicrPj82TTZdPF1GR11oYiVCODAvMjY3LSlDNmtQXEdCVyROSSdocC4nP08oPzBfZEg6R1VoYEZPLW1rNmNaUnBZU1AmOEcnNVFhL04jQ1Rzc0IubDdBa2VnTDU2cCVXVmlKNXVoNy83TFknUDpzZicoMTB0I2FhZT1MKj1RZk5RO1kiT2ljKkgxTCcqZ149T0hjVSNWbWdHNkZLKSheR2Y4aS11UlUuNF89MElVPUxPZjw2IkRuKjdaWT0kP0FMWjlMNTknb29EU1F1VltIV2EzQjs2KlInV1duQyw5XGkwJmhBTEpFJXFrTUhIa0VZSipAbzJ0UmBZXGI2Sj1AXDVUREkoVlNFQVVRNiwxMSUoVk5cOihZcysvPkheLEhaXTxTWilkMFE3IWE/SEI+blchZTpkNzZGXE9dNDxoL3FRbTlSJXJoNmApUCJKdU9qcStGaENoLSE2TjQ5NSwlaCNGLHBpNDBfPSpYPStcYWFkTSZsRW5xWlYtZUdQQU1hK2BBOCIsNi1WZSdCLFlrWHQmMUMhJSVdP1A1QDVMMWEnVyJMOWM2QT89dTNKUUtmVkhcQFxmPTFUZkVuckBZXy9iQz9IKmBsJ05pXUY3IkIkV09CcCVJLTkuND1LS0VYaXApSydcSj5sM1FyXThTYWZhNmUuOTdiPypuXz5jaXUmdEM0PFsjdW8kNDxqLWMtPT0pQjgqKSJANV4kQl06YDg0cyc8aCgkImRtOU1eZj1lWjhXcUxMK1dvOiYnajQoSj11b0wxLGlJc1EyVj9VMzFPWUlTWF5bNHJSWTV0cjk5dWdbKSxjQFIybE51L086XHNza1pHIUYnXSR0bWM6bnBSJmsqPV41PClQUF1APlMsUiMyTD5BXGpOQDE2dT5xRXVZIj4tNTlPYl9eVjdnOCFgL0g3b1AiOUBgMFA0KSZSIjJFQCtaUSxjJz9hJSdka3VwKVAyQ0ppRlQvTiFFNiJfUEUja1FHIiInIT06MWNXNGpRLiZgLWFScVZAb0lcTSVORzlwcWVDMCQ5dV1DU0hIPCQsVD5xX0xQT2BqNidnMFJvL2xcIT1LZ2E+VTNlT0kmUGI1PDhMYUJyWWxZLkA7WWRwLk5IbFteSzo5PVdiSm9ZYyVzbEFMP2YydVIoTCxNb3RDKyFFMFEsUS9mXTcpL0xKQihvQlFJXjs6WHNVcmUzP1MpLGNRaW9EUCo1KV1ibzxoKW9FTWhVaXJmYCstSjRQZDdrcFlpNT1KUCIvNV8pZyxtVnMmLWFjJGxYcGdqWGJxcDBaNyh1TCNsPy5XJnB1XCJuMFQ3K2AhOEUwdUlUKllGZi5XOitrKnUiIkpALUA0UyM2Km9QOSE+MzxPJT9dQ0JVVXJJJUM7U0JVW0xtWjE/ZkBkMVkoNkYtJC5FUDhGQkstKlZAWDM4aHJNMDZAcVE4LHVUW2peYDdUQzEsVVNpMzQmMHM1cU9BKWdJOUtaMFRjVTw/IyFrTyRMWFZraSRSL1JOKmtCUFkmUTlCX0Y5WF8kO0VTVlI1akNtVDQycXEmVEo+bUNNaywtRUcsZ0NCUl5TdERRZkF0JlBIQ25nLlQ7J1t1QkFCVTtGQWYzJTFpX1ExNkw/L0g+dVBFSG1YPk4xSCxGaiI6b2g3ITcnIzdHZEc6LCxWQC5Abz4tdWptMlJNJDY3LjYuKmEjW1VKYis3YTRob0tTbEs0N2hPYmwpOSw/SDdhTigrPlxGJj9KdUYqJWlfV3MoS011PWY/QSRnKGE1JllpbmlWaG9xVzxLLW9Yc1Zjb1JTQ1w8RT9OVVYvU15ZUSM7YEZxIStpLy1SY10iMkgkOnNdWixccStjITg3ZWlJVzBJYiNSRVoySEJBaGZrZmw9IVM3Rz1ER14idHBbOz0xIVAuIVM6IT1fbV43VkRwR1ouO2NXXjBAMjprUVdyJmM/WEtlWUVlSSxDUURbRVVLJT9BdGhtRFk5XWM+aSM3bjVfL1RxI09EZWQhcEYkPnMvPk9Da0YnME9POUVoblppMURZN2Q9WWc8NFpkZiFWIU1JKyU/YVUwJ2JtW1E/WTJJdSwhWlUzMl9ZNCk1I1JXIlxlcEBFLlEpbl81QmgpcF4iQy5gSydYTSQ0OEdVNEhzZTQ4cGwkYjhlTzkxWjMxcT5nJ15VWihhZ0AkXDw1Iz91Iz9mXyQ8T2MjN0shRG5RalxdJWlCXlQzR0RUampdUy1oLWtoXl9VUC9wUWQoJjVdSCNBKi0yOkxQX10kLCloOU1PZUJtRDM2KjIkUU9KIyJoWVY8KS4jbC4iMDUxJlpOJ28hVlA2RlpRYlhYLEZxOilZSWdCOCRGVFlnYVJlNUwwaidVLCpdYS9ANWtEQCpCPW9QRGhjWSg7V1g/SV5PS1g1KC5rZVBIdERcWytCPCwnKkQtcG1DO1N1Xi8xPkA2WSJac0gzIVAzZkZFLktwXHUzR1poYStPXiEnM21AZT87VlFGUSc4JXBRLE9JaCslK1E8WGNHJTtGT3QhV09vdVNRZGBSKWFsO1VKbzpeTVM0K20qcSxDJSdZSXNxIlBcIj9GKlxNZi9VWDE/ZjgiUWhAP29nWFNWbEdkamtWTTk5WylMQT82U2cuTzYpTytFM2JRRmA7J21nIzNLVyVwXjIuRjUqRmNdUEI5JD5aLj0zO189aFJNVDhwKiFxUUBCUChnJnA5T2w8U0BAOGk6XnQpcVImamYsQi8uRCskc25tWCEuRFVoMChzV3I5OCtpbCNNNzpTaDw1LG07RDY0Q1REQnJqTzBnWFI1bEtxJ1ZaL1JEZ2ZWPkhfZFRbbWVzc3UuajA5NE07cXM9TG89M0ZUMDoobi5rNWFuTDZNVzxOJkw4MH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMzIgMDAwMDAgbiAKMDAwMDAwMDIzOSAwMDAwMCBuIAowMDAwMDAwMzUxIDAwMDAwIG4gCjAwMDAwMDA0NjYgMDAwMDAgbiAKMDAwMDAwMDU0OSAwMDAwMCBuIAowMDAwMDAwNjY4IDAwMDAwIG4gCjAwMDAwMDA4NjMgMDAwMDAgbiAKMDAwMDAwMTA1OCAwMDAwMCBuIAowMDAwMDAxMTI3IDAwMDAwIG4gCjAwMDAwMDE0MDggMDAwMDAgbiAKMDAwMDAwMTQ3NCAwMDAwMCBuIAowMDAwMDA0Nzg2IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDVkN2Y0OGU4MzcwNTM3YzU2NWVjNTFmZGUyZWNlMzY0Pjw1ZDdmNDhlODM3MDUzN2M1NjVlYzUxZmRlMmVjZTM2ND5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gMTAgMCBSCi9Sb290IDkgMCBSCi9TaXplIDE0Cj4+CnN0YXJ0eHJlZgo3NDc1CiUlRU9GCg==';
+      var aiResumeBase64 = 'JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLU9ibGlxdWUgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA5IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKOCAwIG9iago8PAovQXV0aG9yIChXYW5nIFhpbmdjaGFvKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYwOTAyMjE1ODMwKzA4JzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYwOTAyMjE1ODMwKzA4JzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChXYW5nIFhpbmdjaGFvIC0gQUkgVHJhaW5pbmcgYW5kIERhdGEgUXVhbGl0eSBSZXN1bWUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOSAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDYgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAzNzc0Cj4+CnN0cmVhbQpHYXVITj8hI2NPJnEvKjBrYS5qWG0rPVhmLSFRdFJYOHRdMDZHZC1uajZYbFwsSVFuWyxkaj9XXmlUO0BIYFFnTjFVJig+bHEncitaSkRPXFknXUtrPFwua0JPLzttTCxLOjVVRCNgLXNRSGVQIkFpWVVgayVBS2tKK05WdTxJTjo1KGxsTCciM1ZNam5KL11IPUxST1NSOi1Pb1tkMnI5Y2w6W2BRN2gnJjI2NDdnUUFpJlhjInQpJ1hkP0pOWHReY1NuRmV0UEhYQSpBOj4iMUklayEvJC02SV9LbzA6cStUPCxnIyk4dShOcnFuPmhDWGdANk5aSD02UXNnTDpkWFcyO2NhKmxFaFpDKkJAMypkYCZrMFsnTmxjR1FZREh0NmIydC4+WXQzUDI0JCxOOmRpMD5ENEJNMVBHbkswbzs/NzxdJl5OSzdVWXFpaWZCY0RqODkkMC4yTV1PN1Q/PXVsZylMPSJOQFlZPEJddEVFZSQzL0Jvb1U2TDEnYF9fb0ZhME8zWD0razRPOidLMzk5JV1Wcz5DbiokRkhgSF8wVlJxaiNqK2ZDck5jSjRtQHFeMjk+PT4iMmJPTDlEZSskPiJUOiFaQklqcV9JJENQT1soLkVIVEliQVhoOTVENFg6NjM0PTwjWGhmWHM+aDxxTUcqVVkhNylcR005IT9wJTgwYU5JWldZVCZdTF5bZlI7byVUQjpsRlAhUXU0KWNmNSdhQCgnZDFnXDxfWkhSZiRCaSRHTDpSOG4xWVBlYy4nRWQ5RjJaXSEiZmEvPFMhM2ZrXy1EJlIjN2xPZ2JKZ1s+LyVQUl5iKFZpIm5uTl1raiJRUj9dXHJVI0VPW0w1cGtBXVNKRTA1UzJEX0hWUlFbYy1OIixBXEFTVjtONU9oTGQyLFkjMT5xOSRlaEhOS1I3T00yRisqNmpYWy9pWjhJNSw8VXVkPzx1Sy9ebk1UM2heZUtrLzFYVT5xbmdcYC5fRTxPQD84WiQvLTNKJFNgTSc8b0ZhOFg2N0lMTVUoSGktPURhMjBHOlc4IkJdXzdeKC1LUlZyRFs+RzQtT1ooZjQtIzkmaltXQSgnKFNRYTpNMlw4QDxwbCIvMSNsOTgpZTlBWEgqayQ6KjYmSmtcdUwyU0RhTy5LczhpUiNEb3InLyg2TyYwWHRAU2VPMSMkVWM+LjwwSll0LGlzSi1JSDZoND0va2k4cSE1VGtRMTIhSTRXMy41Lz00UCM7JVk+X282STROVUlhR1Q+dSI7VjksJz9VTHA6OSwrW2c6Z3JHLiYxbmw0UW0kWGRGcD4xTDUwZE44IVtZU2lQJGZyVzU3U208VEBIcHRmN1dVRmJpIidccmw9ckJiTWdPPmVcKWZgRiE4WkooKk8idT5eRFNSUnIuTU9wcTwoJjMrKCtSVi8hZFkjdHAuc1oxckA9WlpbLzM6OmBjP2hzam9JRCUmRThfYCgqUD04a04yPlBxS19YP2M0MjM8UENxPmplK3I2TWVlcyRLJHNqJTJtVmlTUEgzQyIvJTJ1PyZsTU1Wa0l0JVQmPkgiXCNSQzNEZV1WYTxUWnNjZzBtW2BkMlpHI2N0ZnVxVDhLdVEhUS8/bTVSUXRbIUFVPHJ0LFdsPUxiLzVIWSQtM1xqITdFIjVgIVU7O1dCQTFxVmIqZS4xMEpeP1JlW2JtQzUhYnJZY0U9aiQ3WVxWIlAzU2BKVSViZ1xbVG9gSiJXZyc2LUs0USQvNisyIkM+XFxPbj1FbC1obDtLXjlUWCVTPDhTNyQkNlQ/YWlCITAlNiVCN3BFY0JDOi9hS1xCPHEtWEhlPDorZk9WMU9NPm1YdTo9c1laQ1gjTkE3RVNhTHMkXkY+aVh0Z0xCVldBbUJDXSN0ZzQ9Ql1kXEozXywyOWEkRmZsUFo5J3QjN1RxMF0nQ1E6LUU3Ul03OFVdazhYKmwqQUwuVDwyVEYoSDcnWEU9byRyaGI4VE0zPGUnIz1SZD9TUicmMkhLPyZhXGRuUDg+WVVuT141YXBVMEJNbW5kbiFFdEtCUG1BWWRsQzFfK0I7NiFwWyIiL1pccFxDNE48PDQ4cVw/PyptSD1bOFpAVzRhQCxiLmVhYERvOGQnOWdNWDExT11QJ0BnalBqKjxhYy50KEtlWSRbXWI9KS1JPEtYUUo6QjlmKFxrNlhRNTxqIjFHJ2xiXS9EXiYxK2k6bG5MY2ptcCxwPCFxNmgrKi4xVUtGY19nNGZQaD9CW18vMFBccGFQLVpkMHAoPV5BWmNKSmBBYWIidHVUNDFKRkZZcT1LSjteS3NTZTpUIzlFXUNfZldAPjM9IzRVcyQwcFw8PWg0IzxzXkFvKFFpKWZyKjwzLlFNVEt0Uy1eP3RxdU1mLiliPjhFWFlnLWx1PzJAaDtvOSJVIl9ySFpmc1BSX0dqX2AuV2whJElvYyo2MmQ+W0lmNlpYaWxNMSZlSVlJaFhBZihvR1E1ISE8YTkrPWFzTTZHaC8xajZxMHA9dHJKWmJFOVNMRV46UWNFWGAjP0lsXm1SL2ZwTkUnPT9YQTNNQSoiTltuKFohTjc1MC8mZUY6N0FKL09ucGtbX3BbXWlyLnRdLzZOO2RkN0FfKm5eSVMxQlZrYyRQXWwpRShgJEslP0tOO2YrdSdHLUU0YkM6Xl06Oz1MLXBNMGlzaUpKIitCbHJcbkVjQD8wdUskLjVlRTEwOG1nSk9cXik3Y1AyVGBRRz50cC5XczU6IlAyZ1xXZTQqM08hZDJrP2w5K0RqYj48SGJhMmg7Iz8jLnI1PixIJ3Iwcyk+JWBeKW1ZPDhAOTJEViY1SDZwJi0lSSJXP2pwRD9XKDE8SjkkcCxbU3UpKyNkIURYNy5fM2otUl9dVT0yJThTRT86ZWw6MyFwTzs2YiQhIjRiIjVOVVgxQnFtXHBEMU9uJiIjWzdMYU8kQC1pal9CS1YoP1R0UTFnT2pFSTxbOHIrJjklcERkbW5MV1hfb2k6YCU7TStZJHFtUkcsIkg4UXRPJ2YrayJfQjBrJSxUVypBKFY6JkVGYiw0PlVcKHFhRSdoQ102YCdtPyFHU2lQbC5qQVFBTXBURyNSclJfNy5iVTAwQztOaF1BPU1JLDw3LTliWi09U1VyPHNwLmFDNj1AWyVtPF1yV1Q3LG4qQ29nYSxKRE4hczE9M3BLYWBPJVpeLWMjTi0pK1ZLQU0/dWFUWGZqPjZZYE0jRHJPOEppWkQsK1glRFkzc1leUUJUSzBGakFFdWleaWU3KD5LL2lmUS9vMVc2WnEtOicmdTddVC41QlcyNWtvdXI0SnNoaiUvVlNbXF87XiZQbUkrZEUyQ0cwS2c2Q1lHLlNfbFdqcUYqXW1XS1IhNXJsajBgcGxgUkYsdC5ZPmUsVSlONC0qMjZhNSssakMrZ3N1JlBaNWwoW1pra0tXREwhX1k3KHQtK0U5R2UkUiEoJzg1LWRmPm5bYT1cN14nWyNuMFs7NW9XNT1Lbjl0JCNRRkl0cWxJNTZcSzZsc2ZNJipUWlJtOVdoaFQ+YyUsZl0kIUY7K2s2S0VbbnA0ZEM7IVBfWGtQSC8xQkQ7J2g1dDAuMlAiYTElUi0lPTtIdFhrKDRyTWdPZ1xZZ3BcKGptWVZQVUVGbSJCXSVYOU9KI01Fa1hyaGchXGJwLGFYQzwiRUpUMT9xK1ZwYEZydFxcKEoucFNPXTgrSy9KXEhWIlxtJmQ7KSZaRllIalsoWFdSKm46Rz1zIkEtRDApZjUram9LQUVbVWU4Z11aWWRaZUtYR3EzcDZhYEUjRDlxKDQiLjYmVjo0NURkJGtCQ05ZXWdHTHI+REYoPEg4aHJRVmw6YU9GUU9ySGsnNjIoaCgkVHEobi1FNW4vcCI5ajpvdCsnUTlYcUg/cW0oSmw8UD91OUxeaCZJXiZrKztaVE9iM2lORyw9VlFvZEw6LV1zLl1HZENbdGpQTGQmQ15fdSdcNVtrPyFSUFUiS1BJIkZxInQ9T20mJk0qV1BwMy5lVz4jTkRbYVlPSiNwOWsjUFFcW0UvYjJBX2VbPkssSUhKPlMqVjVPMWNZO3UlSjs/SS8rPmYkUVZscEslYydhTSVwQzV1bUppRisrbzJhUkhdXSJkTUgjY2FROEhLW2xMS11oR1EtJ3A2TmcyKmtcXzVdUypRamw6SlBPKXBbQFgpLlkpaG0+cTZPR1xcW2l0W103OWxOVDQwPUNfJks6XzhPMiZbWEZdNlRRVmtoP2BULSdkb288a3VHR29gQkYjIXJjN0dNJW44XzxvOEdQP0VdM2NhIkBSc3JfLDxAaksqPlcjYUw9bDBiLyU+b1gmOkxNcjI1OTZvZ1xaYiwvTltQUDJmOzI3bVNKLUgmZ1ouKmVWNTEvPm9dKWpZQCNDM2BLV0ZNKUMxRmhVT0o9NjhmKitLRTx1JUVtX2JmbHJTYVAzcHJsb1lkZ0RKM0VLWiRuRixKKjhmNV1Mb1MqLEcwW2EhZjkuUlNPZmE0WlBSZWwhck0rNG5WQiE0Wz5AJSw0IXBkMC5GRmcvV3EqSnBPJzoqXkE6cE0hcXJzSmZEbF9iKzhYKltKZDxwZDNGJE1tbGZCWSVlUCRONyZbWiNdSU81QSg2WlwjLjw2cGBKPVFuWCdAa2M4bG1MTTUpcjszIio5OWp0UFtaMnA9TnNgbUlib08rOVVmYUFfOWI2PjY/V3EnbnI8TUI9WlZRRyklOE5sbTQ5ZXROWzJXXSgqLz9BSlVGVSJucil0KF5XOUE/I1U3alY1YTxaYDNDdWFgUmItN0UrNnEjU2QjNVguNmtYN2NyY1coOkwoa3BbJVBdM1xyOW83PCM3bWlBMCVzXVNhQ1tiVVdqLV1OTSswblwnNHJtRFxWXVMtRmdpX3RzYz8mWjxCL1U4RSpyWD1fSG9dITBebyF1PlBAcVcvKyFKRUkkbGVzb1hmcHI6R107YExySHRXa14nTTkiXG1WLj40YldIQSFwUFwwMjJHbz5LTCYqbS5rblhBb2pfcT4kWHQhS2lXfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyMiAwMDAwMCBuIAowMDAwMDAwMjI5IDAwMDAwIG4gCjAwMDAwMDAzNDEgMDAwMDAgbiAKMDAwMDAwMDQ1NiAwMDAwMCBuIAowMDAwMDAwNTc1IDAwMDAwIG4gCjAwMDAwMDA3NjkgMDAwMDAgbiAKMDAwMDAwMDgzNyAwMDAwMCBuIAowMDAwMDAxMTU1IDAwMDAwIG4gCjAwMDAwMDEyMTQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NjAyN2RkNTNkMWI1YjlhZmExZjM3NDBjMTMxMjdhMGI+PDYwMjdkZDUzZDFiNWI5YWZhMWYzNzQwYzEzMTI3YTBiPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA4IDAgUgovUm9vdCA3IDAgUgovU2l6ZSAxMQo+PgpzdGFydHhyZWYKNTA4MAolJUVPRgo=';
+
+      function attachPdfDownload(buttonId, base64Data, filename) {
+        var button = document.getElementById(buttonId);
+        if (!button) return;
+
+        button.addEventListener('click', function (event) {
+          event.preventDefault();
+          var binary = atob(base64Data);
+          var bytes = new Uint8Array(binary.length);
+          var index;
+          for (index = 0; index < binary.length; index += 1) {
+            bytes[index] = binary.charCodeAt(index);
+          }
+
+          var url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = filename;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          window.setTimeout(function () {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+          }, 60000);
+        });
+      }
+
+      attachPdfDownload('downloadEmbeddedResume', embeddedResumeBase64, 'Wang_Xingchao_Resume_Embedded.pdf');
+      attachPdfDownload('downloadAIResume', aiResumeBase64, 'Wang_Xingchao_AI_Training_Data_Quality_Resume.pdf');
+
+      var button = document.getElementById('copyEmail');
+      var status = document.getElementById('copyStatus');
+      if (!button || !status) return;
+
+      button.addEventListener('click', function () {
+        var email = 'wxc200@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            status.textContent = 'Email copied.';
+          }).catch(function () {
+            status.textContent = 'Select the email address above to copy it.';
+          });
+        } else {
+          status.textContent = 'Select the email address above to copy it.';
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
