@@ -426,6 +426,18 @@
 
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
+
+    /* Design, 3D & motion */
+    .design-project { border-top: 1px solid var(--line); padding: 34px 0; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 36px; }
+    .design-project:first-of-type { border-top: 0; }
+    .design-project h3 { margin: 6px 0 12px; }
+    .design-project p { color: var(--muted); margin: 0 0 12px; }
+    .design-role { font-size: .86rem; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 10px; margin: 14px 0; }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--surface-2); border: 1px solid var(--line); }
+    .shots figcaption { font-size: .75rem; color: var(--muted); margin-top: 4px; }
+    @media (max-width: 860px) { .design-project { grid-template-columns: 1fr; gap: 18px; } }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; min-height: auto; }
       .stack-card { max-width: 520px; }
@@ -484,6 +496,7 @@
         <a href="#work">Selected work</a>
         <a href="#expertise">Expertise</a>
         <a href="#video">AI video</a>
+        <a href="#design">Design &amp; 3D</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </div>
@@ -635,13 +648,95 @@
           </div>
         </div>
       </section>
+
+      <section id="design" aria-labelledby="design-title">
+        <div class="section-head">
+          <div class="section-index">04 / DESIGN, 3D &amp; MOTION</div>
+          <div>
+            <h2 id="design-title">Design, 3D &amp; motion production.</h2>
+            <p class="section-intro">Alongside the engineering, I ran BlackWhale’s 3D and motion work for medical-device and healthcare clients (2017–2024): concept, script, storyboard and art direction, hands-on Cinema 4D / After Effects work on parts of each film, and an After Effects automation engine that turned scripts into finished video at scale. Since 2026 I also do hands-on Cinema 4D simulation (cloth, rigid body, product scenes) and AutoCAD layout work as an expert contributor on AI-training projects.</p>
+          </div>
+        </div>
+
+        <article class="design-project">
+          <div>
+            <div class="case-kicker">Biolight (宝莱特), Zhuhai · BlackWhale · 2020–21</div>
+            <h3>D50 hemodialysis machine — 3D product film</h3>
+            <p>90-second product launch film for a hemodialysis machine: hero lighting on the 15-inch touchscreen, exploded call-outs of the blood pump, dry-powder cartridge and dialysate ports, and a floating UI layer showing the treatment screens. Delivered in 1080p and a 4K master.</p>
+            <p class="design-role">My role: concept, storyboard and art direction, hands-on work on parts of the C4D scenes and AE compositing.</p>
+            <div class="case-meta"><span class="tag">Cinema 4D</span><span class="tag">After Effects</span><span class="tag">Product rendering</span><span class="tag">UI motion</span></div>
+          </div>
+          <div class="shots">
+            <figure><img src="assets/design/d50-1.jpg" alt="Hero shot — screen and housing" loading="lazy" /><figcaption>Hero shot — screen and housing</figcaption></figure>
+            <figure><img src="assets/design/d50-3.jpg" alt="Detail — syringe pump module" loading="lazy" /><figcaption>Detail — syringe pump module</figcaption></figure>
+            <figure><img src="assets/design/d50-5.jpg" alt="UI layer — ultrafiltration settings" loading="lazy" /><figcaption>UI layer — ultrafiltration settings</figcaption></figure>
+            <figure><img src="assets/design/d50-6.jpg" alt="Detail — dialysate connectors" loading="lazy" /><figcaption>Detail — dialysate connectors</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="design-project">
+          <div>
+            <div class="case-kicker">Biolight (宝莱特) · BlackWhale · 2020</div>
+            <h3>Dialyzer — membrane technology explainer</h3>
+            <p>66-second 3D explainer for a hollow-fibre dialyzer: macro fly-through of the fibre bundle, red blood cells flowing through the lumen, cut-away of the dense inner layer and porous outer layer, and a product line-up end card.</p>
+            <p class="design-role">My role: script and shot design, art direction, hands-on work on parts of the 3D and compositing, delivery.</p>
+            <div class="case-meta"><span class="tag">Cinema 4D</span><span class="tag">Particles</span><span class="tag">Macro / scientific 3D</span></div>
+          </div>
+          <div class="shots">
+            <figure><img src="assets/design/dialyzer-1.jpg" alt="Product — dialyzer" loading="lazy" /><figcaption>Product — dialyzer</figcaption></figure>
+            <figure><img src="assets/design/dialyzer-2.jpg" alt="Fly-through — fibre lumen" loading="lazy" /><figcaption>Fly-through — fibre lumen</figcaption></figure>
+            <figure><img src="assets/design/dialyzer-3.jpg" alt="Cut-away — porous outer layer" loading="lazy" /><figcaption>Cut-away — porous outer layer</figcaption></figure>
+            <figure><img src="assets/design/dialyzer-4.jpg" alt="End card — product line-up" loading="lazy" /><figcaption>End card — product line-up</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="design-project">
+          <div>
+            <div class="case-kicker">BlackWhale · 2020</div>
+            <h3>PD-1 immunotherapy — 3D science animation</h3>
+            <p>2-minute medical animation explaining how PD-1 checkpoint inhibitors let T-cells recognise tumour cells: tissue terrain, T-cell and tumour-cell characters, PD-1 / PD-L1 / MHC binding close-ups.</p>
+            <p class="design-role">My role (credited): planning, script and voice-over; art direction. 3D and post by a BlackWhale artist.</p>
+            <div class="case-meta"><span class="tag">Cinema 4D</span><span class="tag">Medical animation</span><span class="tag">Script &amp; VO</span></div>
+          </div>
+          <div class="shots">
+            <figure><img src="assets/design/pd1-1.jpg" alt="Tumour cells in tissue" loading="lazy" /><figcaption>Tumour cells in tissue</figcaption></figure>
+            <figure><img src="assets/design/pd1-3.jpg" alt="PD-1 / PD-L1 binding" loading="lazy" /><figcaption>PD-1 / PD-L1 binding</figcaption></figure>
+            <figure><img src="assets/design/pd1-credits.jpg" alt="End credits" loading="lazy" /><figcaption>End credits</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="design-project">
+          <div>
+            <div class="case-kicker">Medical-content clients · BlackWhale · 2020–21</div>
+            <h3>Human anatomy motion graphics</h3>
+            <p>Anatomy explainers (cervical spine, disc herniation, spinal-cord compression) used as 3D inserts in doctor-led health explainer videos.</p>
+            <p class="design-role">My role: visual system and template design, art direction, AE automation.</p>
+            <div class="case-meta"><span class="tag">3D anatomy</span><span class="tag">After Effects</span><span class="tag">Templated motion</span></div>
+          </div>
+          <div class="shots">
+            <figure><img src="assets/design/spine3d-22.jpg" alt="Cervical spine — call-out" loading="lazy" /><figcaption>Cervical spine — call-out</figcaption></figure>
+            <figure><img src="assets/design/spine3d-62.jpg" alt="Spinal-cord compression" loading="lazy" /><figcaption>Spinal-cord compression</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="design-project">
+          <div>
+            <div class="case-kicker">BlackWhale · 2017–24</div>
+            <h3>AI video engine built on After Effects</h3>
+            <p>We took After Effects’ project structure and rendering pipeline apart and drove it from scripts end to end: templated compositions and expressions, with ExtendScript generated from each content script, so finished videos rendered in batch without manual post-production. The engine delivered 500,000+ medical and educational videos for Tencent Medical Encyclopedia, Baidu Health and JD Health.</p>
+            <p class="design-role">My role: architecture of the engine and its template system; set the visual and quality standards.</p>
+            <div class="case-meta"><span class="tag">After Effects</span><span class="tag">ExtendScript</span><span class="tag">Templates</span><span class="tag">Batch render</span></div>
+          </div>
+          <div></div>
+        </article>
+      </section>
     </main>
   </div>
 
   <section id="experience" class="ai-band">
     <div class="page career">
       <div class="career-sticky">
-        <div class="section-index">04 / EXPERIENCE</div>
+        <div class="section-index">05 / EXPERIENCE</div>
         <h2>Built from the metal up.</h2>
         <p>Engineering, product, and technical leadership across startup and global product environments.</p>
       </div>
@@ -674,7 +769,7 @@
     <section aria-labelledby="ai-title">
       <div class="ai-layout">
         <div>
-          <div class="section-index">05 / APPLIED AI</div>
+          <div class="section-index">06 / APPLIED AI</div>
           <h2 id="ai-title">Systems judgment for AI quality.</h2>
           <p class="section-intro">The same discipline used to debug kernels now supports rigorous evaluation of model outputs, multimodal pipelines, and technical data.</p>
           <div class="hero-actions" style="margin-top: 30px">
@@ -691,7 +786,7 @@
 
     <section aria-labelledby="about-title">
       <div class="section-head">
-        <div class="section-index">06 / ABOUT</div>
+        <div class="section-index">07 / ABOUT</div>
         <div><h2 id="about-title">Engineering without the hand-offs.</h2></div>
       </div>
       <div class="about-grid">
